@@ -1,0 +1,18 @@
+{
+  "name": "tech",
+  "tokens": {
+    "radius": 8,
+    "padding": 48,
+    "gap": 16,
+    "h1Size": 60,
+    "h2Size": 34,
+    "bodySize": 20,
+    "labelSize": 14,
+    "borderWidth": 1
+  },
+  "rules": {
+    "layout": "modular",
+    "contrast": "high",
+    "ornament": "low"
+  }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    {{{extraStyles}}}
+    :root{
+      --bg: {{colors.bg}};
+      --text: {{colors.text}};
+      --accent: {{colors.accent}};
+      --muted: {{colors.muted}};
+      --stroke: {{colors.stroke}};
+      --radius: {{tokens.radius}}px;
+      --pad: {{tokens.padding}}px;
+      --gap: {{tokens.gap}}px;
+      --h1: {{tokens.h1Size}}px;
+      --h2: {{tokens.h2Size}}px;
+      --body: {{tokens.bodySize}}px;
+      --label: {{tokens.labelSize}}px;
+      --bw: {{tokens.borderWidth}}px;
+      --w: {{frame.width}}px;
+      --h: {{frame.height}}px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; background:transparent; color:var(--text);
+      font-family: {{fonts.body}}, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    #frame{
+      width:var(--w); height:var(--h);
+      background:var(--bg);
+      padding:var(--pad);
+      border-radius:var(--radius);
+      border: var(--bw) solid var(--stroke);
+      display:flex;
+      flex-direction:column;
+      gap:var(--gap);
+      overflow:hidden;
+    }
+    .top{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:var(--gap);
+    }
+    .title{
+      font-family: {{fonts.heading}}, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size:var(--h1); line-height:1.02; margin:0;
+    }
+    .tagline{margin:10px 0 0; font-size:var(--body); color:var(--muted)}
+    .badge{
+      border: var(--bw) solid var(--stroke);
+      border-radius:999px;
+      padding:14px 18px;
+      font-size:var(--label);
+      color:var(--text);
+      background:rgba(255,255,255,0.03);
+      white-space:nowrap;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:var(--gap);
+    }
+    .card{
+      border: var(--bw) solid var(--stroke);
+      border-radius:var(--radius);
+      padding:26px;
+      background:rgba(255,255,255,0.02);
+    }
+    .label{font-size:var(--label); color:var(--muted); margin:0 0 10px}
+    .value{font-size:var(--h2); margin:0; color:var(--text)}
+    .accent{color:var(--accent)}
+  </style>
+</head>
+<body>
+  <div id="frame">
+    <div class="top">
+      <div>
+        <h1 class="title">{{productName}} <span class="accent">Specs</span></h1>
+        <div class="tagline">{{tagline}}</div>
+      </div>
+      <div class="badge">{{brandName}}</div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><p class="label">Case</p><p class="value">{{specs.caseSize}}</p></div>
+      <div class="card"><p class="label">Thickness</p><p class="value">{{specs.thickness}}</p></div>
+      <div class="card"><p class="label">Movement</p><p class="value">{{specs.movement}}</p></div>
+      <div class="card"><p class="label">Water Resistance</p><p class="value">{{specs.waterResistance}}</p></div>
+      <div class="card"><p class="label">Crystal</p><p class="value">{{specs.crystal}}</p></div>
+      <div class="card"><p class="label">Materials</p><p class="value">{{specs.materials}}</p></div>
+    </div>
+  </div>
+</body>
+</html>

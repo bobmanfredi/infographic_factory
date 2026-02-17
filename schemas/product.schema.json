@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Product YAML",
+  "type": "object",
+  "required": ["productName","specs"],
+  "properties": {
+    "productName": { "type": "string" },
+    "tagline": { "type": "string" },
+    "specs": {
+      "type": "object",
+      "properties": {
+        "caseSize": { "type": "string" },
+        "thickness": { "type": "string" },
+        "lugWidth": { "type": "string" },
+        "waterResistance": { "type": "string" },
+        "crystal": { "type": "string" },
+        "movement": { "type": "string" },
+        "materials": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label","date"],
+        "properties": { "label": { "type": "string" }, "date": { "type": "string" } }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "properties": { "heroImage": { "type": "string" } }
+    }
+  }
+}

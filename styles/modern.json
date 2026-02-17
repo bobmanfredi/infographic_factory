@@ -1,0 +1,18 @@
+{
+  "name": "modern",
+  "tokens": {
+    "radius": 12,
+    "padding": 52,
+    "gap": 18,
+    "h1Size": 64,
+    "h2Size": 36,
+    "bodySize": 24,
+    "labelSize": 16,
+    "borderWidth": 2
+  },
+  "rules": {
+    "layout": "clean-grid",
+    "contrast": "medium",
+    "ornament": "low"
+  }
+}

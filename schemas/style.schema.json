@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Style Pack",
+  "type": "object",
+  "required": ["name", "tokens", "rules"],
+  "properties": {
+    "name": { "type": "string" },
+    "tokens": {
+      "type": "object",
+      "required": ["radius","padding","gap","h1Size","h2Size","bodySize","labelSize","borderWidth"],
+      "properties": {
+        "radius": { "type": "number" },
+        "padding": { "type": "number" },
+        "gap": { "type": "number" },
+        "h1Size": { "type": "number" },
+        "h2Size": { "type": "number" },
+        "bodySize": { "type": "number" },
+        "labelSize": { "type": "number" },
+        "borderWidth": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "rules": {
+      "type": "object",
+      "required": ["layout","contrast","ornament"],
+      "properties": {
+        "layout": { "type": "string" },
+        "contrast": { "type": "string" },
+        "ornament": { "type": "string" }
+      }
+    }
+  }
+}

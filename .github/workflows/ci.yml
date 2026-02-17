@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install
+        run: npm ci
+      - name: Validate styles and products
+        run: npx tsx scripts/validate.ts
+      - name: List templates and styles
+        run: npx tsx scripts/list-templates.ts && npx tsx scripts/list-styles.ts
+      - name: Run tests (smoke)
+        run: npx tsx scripts/test.ts
+      - name: Install Chromium for smoke-render
+        run: sudo apt-get update && sudo apt-get install -y chromium
+      - name: Smoke render (headless)
+        run: PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium npx tsx scripts/render.ts

@@ -1,0 +1,19 @@
+productName: "Lark"
+tagline: "Precision. Restraint. Presence."
+specs:
+  caseSize: "TBD"
+  thickness: "TBD"
+  lugWidth: "TBD"
+  waterResistance: "TBD"
+  crystal: "TBD"
+  movement: "TBD"
+  materials: "TBD"
+timeline:
+  - label: "Kickstarter Live"
+    date: "TBD"
+  - label: "Production"
+    date: "TBD"
+  - label: "Shipping"
+    date: "TBD"
+assets:
+  heroImage: "brands/rhwc/products/lark/images/hero.jpg"

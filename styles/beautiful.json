@@ -1,0 +1,18 @@
+{
+  "name": "beautiful",
+  "tokens": {
+    "radius": 20,
+    "padding": 64,
+    "gap": 22,
+    "h1Size": 72,
+    "h2Size": 40,
+    "bodySize": 28,
+    "labelSize": 18,
+    "borderWidth": 2
+  },
+  "rules": {
+    "layout": "elegant-grid",
+    "contrast": "high",
+    "ornament": "medium"
+  }
+}

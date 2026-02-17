@@ -1,0 +1,18 @@
+{
+  "name": "minimalist",
+  "tokens": {
+    "radius": 6,
+    "padding": 40,
+    "gap": 12,
+    "h1Size": 56,
+    "h2Size": 28,
+    "bodySize": 18,
+    "labelSize": 14,
+    "borderWidth": 1
+  },
+  "rules": {
+    "layout": "clean-grid",
+    "contrast": "medium",
+    "ornament": "minimal"
+  }
+}

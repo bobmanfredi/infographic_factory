@@ -1,0 +1,16 @@
+{
+  "client": "RHWC",
+  "brandName": "Richard Harvey Watch Co.",
+  "logoPath": "brands/rhwc/logo.png",
+  "colors": {
+    "bg": "#0B0B0B",
+    "text": "#F4F4F3",
+    "accent": "#FFC700",
+    "muted": "#B8B8B8",
+    "stroke": "#242424"
+  },
+  "fonts": {
+    "heading": "Inter",
+    "body": "Inter"
+  }
+}
