@@ -1,0 +1,38 @@
+{
+  "name": "infographic-factory",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "intake": "tsx scripts/style-intake.ts",
+    "render": "tsx scripts/render.ts",
+    "list-styles": "tsx scripts/list-styles.ts",
+    "run": "npm run intake && npm run render",
+    "validate": "tsx scripts/validate.ts",
+    "dev-server": "tsx scripts/dev-server.ts",
+    "batch": "tsx scripts/batch-render.ts",
+    "test:unit": "vitest run --reporter dot",
+    "test": "npm run test:unit && tsx scripts/test.ts",
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch scripts/render.ts",
+    "start": "npm run run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "handlebars": "^4.7.8",
+    "inquirer": "^13.2.5",
+    "js-yaml": "^4.1.1",
+    "node-fetch": "^3.3.2",
+    "puppeteer": "^24.37.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}
