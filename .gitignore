@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Generated render outputs
+output/
+
+# Local environment and machine files
+.env
+.env.*
+.DS_Store
+
+# Build, cache, and runtime noise
+dist/
+build/
+coverage/
+*.log
+*.tsbuildinfo
