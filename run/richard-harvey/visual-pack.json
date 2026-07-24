@@ -1,0 +1,25 @@
+{
+  "brandName": "Richard Harvey Watch Co",
+  "productName": "LARK",
+  "tagline": "A modern field watch inspired by navigation, engineered for everyday precision.",
+  "launchLine": "Kickstarter launch coming April 2026",
+  "logoUrl": "/Users/bobbymanfredi/Developer/Apps/infographic-factory/references/richard-harvey-watch-co/logos/Richard-Harvey Watch Company_W-01.png",
+  "heroImageUrl": "/Users/bobbymanfredi/Developer/Apps/infographic-factory/references/richard-harvey-watch-co/product-photos/Lark-Black-12-30-25.png",
+  "mapImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/1700_map_of_the_world_by_Paolo_Petrini.jpg",
+  "specs": {
+    "caseSize": "40 mm",
+    "thickness": "11.2 mm",
+    "movement": "Automatic movement",
+    "waterResistance": "100 m",
+    "crystal": "Sapphire",
+    "materials": "316L steel"
+  },
+  "timeline": {
+    "stage1": "Campaign prep + final creative lock",
+    "stage2": "Kickstarter page launches + early-bird opens",
+    "stage3": "Mid-campaign momentum and community growth",
+    "stage4": "Campaign close + backer survey confirmation",
+    "stage5": "Production run, assembly, and QC approvals",
+    "stage6": "Shipping waves out to customers worldwide"
+  }
+}

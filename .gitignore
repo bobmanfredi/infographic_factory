@@ -15,3 +15,8 @@ build/
 coverage/
 *.log
 *.tsbuildinfo
+
+# Client-supplied reference assets (148MB of source photography).
+# Master copies belong on the SSD, not in git history. See workspace
+# reconciliation ledger 2026-07-24.
+references/

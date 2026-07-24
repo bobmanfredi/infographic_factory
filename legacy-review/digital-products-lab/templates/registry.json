@@ -1,0 +1,9 @@
+{
+  "templates": [
+    {
+      "id": "infographic",
+      "file": "infographic.hbs",
+      "description": "Default infographic template"
+    }
+  ]
+}

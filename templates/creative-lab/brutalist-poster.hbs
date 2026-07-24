@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{productName}} Poster</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: {{frame.width}}px;
+        height: {{frame.height}}px;
+        background: #f4f4f1;
+        color: #0f0f10;
+        font-family: "Arial Black", Impact, "Inter", sans-serif;
+      }
+      .page {
+        width: 100%;
+        height: 100%;
+        padding: 34px;
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        grid-template-rows: auto 1fr auto;
+        gap: 16px;
+      }
+      .brand {
+        grid-column: 1 / 3;
+        display: flex;
+        justify-content: space-between;
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+      }
+      .headline {
+        font-size: 128px;
+        line-height: 0.8;
+        text-transform: uppercase;
+      }
+      .side {
+        border: 3px solid #0f0f10;
+        padding: 14px;
+        background: #ffffff;
+      }
+      .photo {
+        border: 3px solid #0f0f10;
+        background: #ddd;
+        overflow: hidden;
+      }
+      .photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(100%); }
+      .fallback { width: 100%; height: 100%; display: grid; place-items: center; color: #666; font-size: 22px; }
+      .tagline {
+        grid-column: 1 / 2;
+        align-self: end;
+        font-family: Inter, system-ui, sans-serif;
+        font-size: 28px;
+        line-height: 1.2;
+        max-width: 680px;
+      }
+      .launch {
+        grid-column: 2 / 3;
+        align-self: end;
+        font-family: Inter, system-ui, sans-serif;
+        border: 3px solid #0f0f10;
+        padding: 12px;
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+      }
+      .spec { font-family: Inter, system-ui, sans-serif; font-size: 14px; border-bottom: 1px solid #bbb; padding: 8px 0; }
+      .spec:last-child { border-bottom: none; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="brand"><span>{{brandName}}</span><span>Poster System</span></div>
+      <section class="headline">{{productName}}</section>
+      <aside class="side">
+        <div class="spec"><strong>Case:</strong> {{specs.caseSize}}</div>
+        <div class="spec"><strong>Thick:</strong> {{specs.thickness}}</div>
+        <div class="spec"><strong>Move:</strong> {{specs.movement}}</div>
+        <div class="spec"><strong>Mat:</strong> {{specs.materials}}</div>
+      </aside>
+      <section class="photo">
+        {{#if heroImageUrl}}<img src="{{heroImageUrl}}" alt="hero" />{{/if}}
+        {{#unless heroImageUrl}}<div class="fallback">PHOTO</div>{{/unless}}
+      </section>
+      <div class="tagline">{{tagline}}</div>
+      <div class="launch">{{launchLine}}</div>
+    </main>
+  </body>
+</html>

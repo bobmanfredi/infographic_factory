@@ -1,0 +1,28 @@
+{
+  "brandName": "Northline",
+  "colors": {
+    "bg": "#12070F",
+    "text": "#FFF7FB",
+    "accent": "#FF4FD8",
+    "muted": "#C4A8C0",
+    "stroke": "#3B1F37"
+  },
+  "fonts": {
+    "heading": "Inter",
+    "body": "Inter"
+  },
+  "tokens": {
+    "radius": 16,
+    "padding": 60,
+    "gap": 30,
+    "h1Size": 116,
+    "h2Size": 34,
+    "bodySize": 23,
+    "labelSize": 12,
+    "borderWidth": 2
+  },
+  "frame": {
+    "width": 1080,
+    "height": 1350
+  }
+}

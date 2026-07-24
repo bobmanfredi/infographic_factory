@@ -1,0 +1,28 @@
+{
+  "brandName": "Richard Harvey Watch Co",
+  "colors": {
+    "bg": "#ECE8E1",
+    "text": "#1E2025",
+    "accent": "#8E775D",
+    "muted": "#6F665B",
+    "stroke": "#C8C0B4"
+  },
+  "fonts": {
+    "heading": "Inter",
+    "body": "Inter"
+  },
+  "tokens": {
+    "radius": 16,
+    "padding": 48,
+    "gap": 20,
+    "h1Size": 94,
+    "h2Size": 34,
+    "bodySize": 22,
+    "labelSize": 12,
+    "borderWidth": 2
+  },
+  "frame": {
+    "width": 1080,
+    "height": 1350
+  }
+}

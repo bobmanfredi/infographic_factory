@@ -1,0 +1,15 @@
+{
+  "productName": "New Campaign",
+  "tagline": "Add campaign-ready value proposition here.",
+  "launchLine": "Add launch line here.",
+  "brandName": "Bronze Doctor Mobile Spray Tanning",
+  "clientSlug": "bronze-doctor-mobile-spray-tanning",
+  "specs": {
+    "caseSize": "TBD",
+    "thickness": "TBD",
+    "movement": "TBD",
+    "waterResistance": "TBD",
+    "crystal": "TBD",
+    "materials": "TBD"
+  }
+}

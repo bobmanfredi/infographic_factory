@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{productName}} — Editorial</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: {{frame.width}}px;
+        height: {{frame.height}}px;
+        background: #ece8e1;
+        color: #1d2026;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .page { width: 100%; height: 100%; padding: 40px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 18px; }
+      .top { display: flex; justify-content: space-between; align-items: center; }
+      .logo { width: 170px; }
+      .pill { padding: 10px 14px; border: 1px solid #c6beb3; border-radius: 999px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: 94px; line-height: 0.9; text-transform: uppercase; max-width: 760px; }
+      .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+      .photo { border: 1px solid #c7c0b6; background: #d9d1c5; overflow: hidden; }
+      .photo img { width: 100%; height: 100%; object-fit: cover; }
+      .panel { border: 1px solid #c7c0b6; background: #f8f4ee; padding: 18px; display: grid; grid-template-rows: auto auto 1fr; gap: 12px; }
+      .tagline { font-size: 30px; line-height: 1.2; }
+      .spec { display: grid; grid-template-columns: 1fr auto; padding: 8px 0; border-bottom: 1px solid #dfd7cc; font-size: 16px; }
+      .spec:last-child { border-bottom: none; }
+      .label { color: #7b7368; text-transform: uppercase; letter-spacing: 0.06em; font-size: 12px; }
+      .footer { display: flex; justify-content: space-between; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #655e56; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="top">
+        {{#if logoUrl}}<img class="logo" src="{{logoUrl}}" alt="{{brandName}} logo" />{{/if}}
+        <div class="pill">Campaign Visual</div>
+      </div>
+      <h1>{{productName}}</h1>
+      <section class="grid">
+        <div class="photo">{{#if heroImageUrl}}<img src="{{heroImageUrl}}" alt="watch" />{{/if}}</div>
+        <aside class="panel">
+          <div class="tagline">{{tagline}}</div>
+          <div>
+            <div class="spec"><span class="label">Case Size</span><span>{{specs.caseSize}}</span></div>
+            <div class="spec"><span class="label">Thickness</span><span>{{specs.thickness}}</span></div>
+            <div class="spec"><span class="label">Movement</span><span>{{specs.movement}}</span></div>
+            <div class="spec"><span class="label">Water</span><span>{{specs.waterResistance}}</span></div>
+            <div class="spec"><span class="label">Materials</span><span>{{specs.materials}}</span></div>
+          </div>
+        </aside>
+      </section>
+      <footer class="footer"><span>{{brandName}}</span><span>{{launchLine}}</span></footer>
+    </main>
+  </body>
+</html>

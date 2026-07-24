@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{productName}} Editorial</title>
+    <style>
+      :root {
+        --bg: {{colors.bg}};
+        --text: {{colors.text}};
+        --accent: {{colors.accent}};
+        --muted: {{colors.muted}};
+        --stroke: {{colors.stroke}};
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: {{frame.width}}px;
+        height: {{frame.height}}px;
+        background: #ece7df;
+        color: #222;
+        font-family: "Inter", system-ui, sans-serif;
+      }
+      .page {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+        padding: 46px;
+        gap: 20px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #666;
+      }
+      h1 {
+        margin: 0;
+        font-size: 92px;
+        line-height: 0.9;
+        max-width: 760px;
+        text-transform: uppercase;
+      }
+      .hero {
+        position: relative;
+        background: #d8d1c8;
+        border: 1px solid #b4ab9f;
+        overflow: hidden;
+      }
+      .hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: grayscale(18%);
+      }
+      .hero-fallback {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #6f665d;
+        letter-spacing: 0.1em;
+      }
+      .footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .blurb {
+        font-size: 22px;
+        line-height: 1.35;
+      }
+      .launch {
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #4f4943;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="top">
+        <span>{{brandName}}</span>
+        <span>Editorial Series</span>
+      </div>
+      <h1>{{productName}}</h1>
+      <section class="hero">
+        {{#if heroImageUrl}}<img src="{{heroImageUrl}}" alt="hero" />{{/if}}
+        {{#unless heroImageUrl}}<div class="hero-fallback">DROP HERO PHOTO</div>{{/unless}}
+      </section>
+      <section class="footer">
+        <div class="blurb">{{tagline}}</div>
+        <div class="launch">{{launchLine}}</div>
+      </section>
+    </main>
+  </body>
+</html>

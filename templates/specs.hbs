@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{productName}} Infographic</title>
+    <style>
+      :root {
+        --bg: {{colors.bg}};
+        --text: {{colors.text}};
+        --accent: {{colors.accent}};
+        --muted: {{colors.muted}};
+        --stroke: {{colors.stroke}};
+        --radius: {{tokens.radius}}px;
+        --pad: {{tokens.padding}}px;
+        --gap: {{tokens.gap}}px;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        width: {{frame.width}}px;
+        height: {{frame.height}}px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: {{fonts.body}}, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      .canvas {
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        height: 100%;
+        padding: var(--pad);
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+        gap: var(--gap);
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 82% 14%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 38%),
+          radial-gradient(circle at 18% 82%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 40%),
+          linear-gradient(150deg, color-mix(in srgb, var(--bg) 92%, #000 8%), var(--bg));
+      }
+
+      .canvas::before {
+        content: "";
+        position: absolute;
+        inset: -20%;
+        z-index: -2;
+        background:
+          repeating-linear-gradient(
+            -20deg,
+            transparent 0,
+            transparent 42px,
+            color-mix(in srgb, var(--accent) 10%, transparent) 42px,
+            color-mix(in srgb, var(--accent) 10%, transparent) 44px
+          );
+        opacity: 0.5;
+      }
+
+      .canvas::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(120deg, transparent 0 58%, color-mix(in srgb, var(--accent) 14%, transparent) 58% 100%);
+        clip-path: polygon(63% 0, 100% 0, 100% 100%, 42% 100%);
+        opacity: 0.72;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .brand-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .logo {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+        border-radius: 10px;
+        border: 1px solid var(--stroke);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 6px;
+      }
+
+      .brand {
+        color: var(--accent);
+        font-size: {{tokens.labelSize}}px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      .chip {
+        padding: 10px 14px;
+        border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--accent) 14%, transparent);
+        color: var(--text);
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 760px;
+        line-height: 0.94;
+        font-family: {{fonts.heading}}, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: {{tokens.h1Size}}px;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        text-wrap: balance;
+      }
+
+      .tagline {
+        margin: 14px 0 0;
+        font-size: {{tokens.bodySize}}px;
+        color: color-mix(in srgb, var(--text) 78%, var(--muted));
+        max-width: 700px;
+        line-height: 1.35;
+      }
+
+      .launch {
+        margin: 16px 0 0;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 18px;
+        font-family: "SF Mono", "JetBrains Mono", "IBM Plex Mono", monospace;
+      }
+
+      .specs {
+        border: {{tokens.borderWidth}}px solid var(--stroke);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: color-mix(in srgb, var(--bg) 76%, transparent);
+        backdrop-filter: blur(4px);
+        box-shadow:
+          0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent),
+          0 20px 60px color-mix(in srgb, #000 55%, transparent);
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--stroke);
+      }
+
+      .row:last-child { border-bottom: none; }
+
+      .label {
+        color: var(--muted);
+        text-transform: uppercase;
+        font-size: {{tokens.labelSize}}px;
+        letter-spacing: 0.11em;
+      }
+
+      .value {
+        text-align: right;
+        font-size: {{tokens.bodySize}}px;
+        font-weight: 600;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--accent);
+        font-size: {{tokens.labelSize}}px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .footer .pulse {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 26%, transparent);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="canvas">
+      <div class="brand-row">
+        <div class="brand-left">
+          {{#if logoUrl}}<img class="logo" src="{{logoUrl}}" alt="{{brandName}} logo" />{{/if}}
+          <div class="brand">{{brandName}}</div>
+        </div>
+        <div class="chip">Campaign Build</div>
+      </div>
+
+      <header>
+        <h1>{{productName}}</h1>
+        <p class="tagline">{{tagline}}</p>
+        {{#if launchLine}}<p class="launch">{{launchLine}}</p>{{/if}}
+      </header>
+
+      <section class="specs">
+        <div class="row"><div class="label">Case Size</div><div class="value">{{specs.caseSize}}</div></div>
+        <div class="row"><div class="label">Thickness</div><div class="value">{{specs.thickness}}</div></div>
+        <div class="row"><div class="label">Movement</div><div class="value">{{specs.movement}}</div></div>
+        <div class="row"><div class="label">Water Resistance</div><div class="value">{{specs.waterResistance}}</div></div>
+        <div class="row"><div class="label">Crystal</div><div class="value">{{specs.crystal}}</div></div>
+        <div class="row"><div class="label">Materials</div><div class="value">{{specs.materials}}</div></div>
+      </section>
+
+      <footer class="footer">
+        <span>Attitude // Signal Active</span>
+        <span class="pulse" aria-hidden="true"></span>
+      </footer>
+    </main>
+  </body>
+</html>

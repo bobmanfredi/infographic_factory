@@ -1,0 +1,9 @@
+{
+  "name": "modern",
+  "width": 1200,
+  "height": 1600,
+  "background": "#111827",
+  "text": "#f9fafb",
+  "accent": "#a78bfa",
+  "muted": "#9ca3af"
+}

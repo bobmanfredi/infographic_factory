@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{productName}} — Componentry</title>
+    <style>
+      :root {
+        --bg: {{colors.bg}};
+        --text: {{colors.text}};
+        --accent: {{colors.accent}};
+        --muted: {{colors.muted}};
+        --stroke: {{colors.stroke}};
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: {{frame.width}}px;
+        height: {{frame.height}}px;
+        background: radial-gradient(circle at 50% 35%, #1a1d24 0%, #08090d 55%, #050507 100%);
+        color: var(--text);
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .canvas { width: 100%; height: 100%; padding: 44px; position: relative; overflow: hidden; }
+      .bg {
+        position: absolute;
+        inset: 0;
+      }
+      .bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: contrast(1.08) brightness(0.52) saturate(0.8);
+      }
+      .scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 52% 44%, rgba(98, 131, 184, 0.22), rgba(8, 10, 13, 0.28) 44%, rgba(4, 5, 8, 0.78) 86%),
+          linear-gradient(180deg, rgba(6, 8, 12, 0.34), rgba(4, 5, 8, 0.86));
+      }
+      .content {
+        position: relative;
+        z-index: 2;
+      }
+      .meta {
+        position: absolute;
+        top: 54px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        z-index: 4;
+      }
+      .lark-top {
+        font-size: 118px;
+        line-height: 0.9;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: transparent;
+        -webkit-text-stroke: 2px rgba(244, 247, 252, 0.95);
+        text-stroke: 2px rgba(244, 247, 252, 0.95);
+      }
+      .brand-mid {
+        margin-top: 8px;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+      .brand-top {
+        margin-top: 4px;
+        font-size: 38px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+      .launch-top {
+        margin-top: 8px;
+        color: var(--accent);
+        font-size: 34px;
+        font-weight: 600;
+      }
+      .watch-tilt {
+        position: absolute;
+        left: 50%;
+        top: 56%;
+        width: 560px;
+        height: 560px;
+        transform: translate(-50%, -50%) rotate(45deg);
+        z-index: 3;
+        pointer-events: none;
+      }
+      .watch-tilt img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: contrast(1.14) brightness(1.12) drop-shadow(0 28px 50px rgba(0, 0, 0, 0.58));
+        mix-blend-mode: screen;
+      }
+      .halo {
+        position: absolute;
+        left: 240px;
+        top: 320px;
+        width: 600px;
+        height: 600px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(125, 179, 255, 0.2), rgba(125, 179, 255, 0.04) 56%, transparent 72%);
+        filter: blur(4px);
+        z-index: 1;
+      }
+      .callout {
+        position: absolute;
+        width: 560px;
+        border: 1px solid #293241;
+        padding: 22px 24px;
+        background: rgba(8, 10, 14, 0.8);
+        font-size: 24px;
+        line-height: 1.35;
+        z-index: 4;
+      }
+      .callout b { display: block; color: var(--accent); font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+      .c1 { left: 34px; top: 360px; }
+      .c2 { right: 24px; top: 580px; }
+      .c3 { left: 84px; top: 855px; }
+      .c4 { right: 34px; top: 1070px; }
+      .line {
+        position: absolute;
+        border-top: 1px dashed #3c4657;
+        opacity: 0.75;
+        z-index: 3;
+      }
+      .l1 { left: 560px; top: 530px; width: 140px; transform: rotate(26deg); }
+      .l2 { right: 560px; top: 760px; width: 160px; transform: rotate(-24deg); }
+      .l3 { left: 620px; top: 1035px; width: 160px; transform: rotate(24deg); }
+      .l4 { display: none; }
+    </style>
+  </head>
+  <body>
+    <main class="canvas">
+      {{#if logoUrl}}<img class="logo" src="{{logoUrl}}" alt="{{brandName}} logo" />{{/if}}
+      <div class="bg">{{#if heroImageUrl}}<img src="{{heroImageUrl}}" alt="watch background" />{{/if}}</div>
+      <div class="scrim"></div>
+      <div class="halo"></div>
+
+      <section class="watch-tilt">{{#if heroImageUrl}}<img src="{{heroImageUrl}}" alt="rotated watch" />{{/if}}</section>
+
+      <div class="meta">
+        <div class="lark-top">{{productName}}</div>
+        <div class="brand-mid">Richard Harvey Co</div>
+        <div class="brand-top">{{brandName}}</div>
+        <div class="launch-top">{{launchLine}}</div>
+      </div>
+
+      <div class="line l1"></div><div class="line l2"></div><div class="line l3"></div><div class="line l4"></div>
+
+      <aside class="callout c1"><b>Case Architecture</b>40mm profile with balanced lug geometry for all-day wear.</aside>
+      <aside class="callout c2"><b>Dial Legibility</b>High-contrast handset with compass-inspired center cue.</aside>
+      <aside class="callout c3"><b>Crown + Seal</b>Precision-machined crown with robust water-resistance stack.</aside>
+      <aside class="callout c4"><b>Movement Core</b>Reliable automatic platform tuned for practical field performance.</aside>
+    </main>
+  </body>
+</html>

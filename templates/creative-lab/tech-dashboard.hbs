@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{productName}} Dashboard</title>
+    <style>
+      :root {
+        --bg: {{colors.bg}};
+        --text: {{colors.text}};
+        --accent: {{colors.accent}};
+        --muted: {{colors.muted}};
+        --stroke: {{colors.stroke}};
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: {{frame.width}}px;
+        height: {{frame.height}}px;
+        background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08), transparent 30%), var(--bg);
+        color: var(--text);
+        font-family: "Inter", system-ui, sans-serif;
+      }
+      .canvas {
+        width: 100%;
+        height: 100%;
+        padding: 42px;
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        grid-template-rows: auto auto 1fr;
+        gap: 16px;
+      }
+      .brand, .chip, .hero, .headline, .specs, .launch {
+        border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--stroke));
+        background: color-mix(in srgb, var(--bg) 78%, transparent);
+      }
+      .brand {
+        grid-column: 1 / 2;
+        padding: 16px;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .chip {
+        grid-column: 2 / 3;
+        padding: 16px;
+        text-align: right;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 12px;
+      }
+      .headline {
+        grid-column: 1 / 2;
+        padding: 24px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 86px;
+        line-height: 0.9;
+        text-transform: uppercase;
+      }
+      .tagline {
+        margin-top: 10px;
+        font-size: 24px;
+        color: var(--muted);
+      }
+      .hero {
+        grid-column: 2 / 3;
+        grid-row: 2 / 4;
+        overflow: hidden;
+        position: relative;
+      }
+      .hero img { width: 100%; height: 100%; object-fit: cover; }
+      .hero-fallback {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+      }
+      .specs {
+        grid-column: 1 / 2;
+        padding: 18px 20px;
+      }
+      .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--stroke); }
+      .row:last-child { border-bottom: none; }
+      .label { color: var(--muted); text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; }
+      .value { font-size: 20px; }
+      .launch {
+        margin-top: 14px;
+        padding: 10px 14px;
+        color: var(--accent);
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="canvas">
+      <div class="brand">{{brandName}}</div>
+      <div class="chip">System Signal</div>
+      <section class="headline">
+        <h1>{{productName}}</h1>
+        <div class="tagline">{{tagline}}</div>
+      </section>
+      <section class="hero">
+        {{#if heroImageUrl}}<img src="{{heroImageUrl}}" alt="hero" />{{/if}}
+        {{#unless heroImageUrl}}<div class="hero-fallback">DROP HERO IMAGE</div>{{/unless}}
+      </section>
+      <section class="specs">
+        <div class="row"><span class="label">Case Size</span><span class="value">{{specs.caseSize}}</span></div>
+        <div class="row"><span class="label">Thickness</span><span class="value">{{specs.thickness}}</span></div>
+        <div class="row"><span class="label">Movement</span><span class="value">{{specs.movement}}</span></div>
+        <div class="row"><span class="label">Materials</span><span class="value">{{specs.materials}}</span></div>
+        <div class="launch">{{launchLine}}</div>
+      </section>
+    </main>
+  </body>
+</html>
